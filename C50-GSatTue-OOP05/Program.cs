@@ -4,7 +4,82 @@
     {
         static void Main(string[] args)
         {
-            
+            #region Part 01 — Theoretical Questions
+
+            #region Q1 Object Copying
+
+            // a] When you assign one object variable to another, the reference is copied, not the actual object.
+            //    Both variables will refer to the same object in memory.
+            // b] No, assigning one object variable to another does not create a new object.
+            //    It only copies the reference of the existing object
+            // c] Copying a Reference: Creates another variable that refers to the same object in memory.
+            //    Copying an Object: Creates a new independent object with the same data as the original object.
+
+            #endregion
+
+            #region Q2 Shallow Copy vs Deep Copy
+
+            // a] A Shallow Copy creates a new object and copies all field values from the original object.
+            //    However, if a field contains a reference to another object,
+            //    only the reference is copied, not the referenced object itself.
+            // b] A Deep Copy creates a new object and copies all its fields,
+            //    including the objects referenced by those fields.
+            //    and the original object and the copied object are fully independent.
+            // c] Reference type members are not copied. Only their references are copied,
+            //    so both the original and copied objects refer to the same referenced objects.
+            // d] Reference-type members are copied as new independent objects.
+            //    Changes made to the referenced objects in the copied object do not affect the original object.
+            // e] Deep Copy is safer when copying a Person object that contains an Address object.
+            //    For example, if we want to modify the copied person's address without affecting the original person's address,
+            //    Deep Copy ensures that both objects have independent Address objects
+
+            #endregion
+
+            #region Q3 Static Members
+
+            // a] A static field belongs to the class itself and is shared among all objects of that class.
+            //    An instance field belongs to a specific object, and each object has its own copy.
+            // b] A static method belongs to the class rather than an object.
+            //    It can be called using the class name without creating an object.
+            //    No, static method cannot directly access instance members
+            //    because instance members belong to specific objects.
+            // c] A static constructor is used to initialize static members of a class.
+            //    It is executed automatically once, before the class is first used.
+            //    It cannot be called manually.
+            // d] A static class is a class that cannot be instantiated.
+            //    It can contain only static members and is used to group related utility methods and properties.
+            //    No, you cannot create an object from a static class.
+
+            #endregion
+
+            #region Q4 Extension Methods
+
+            // a] An Extension Method is a static method that allows us to add new functionality
+            //    to an existing type without modifying its original source code or creating a new derived type.
+            // b] The this keyword must be used before the first parameter.
+            // c] An Extension Method must be declared inside a non-generic static class,
+            //    and the extension method itself must be static.
+            // d] No, an Extension Method cannot directly access private members.
+            //    It can only access public members.
+
+            #endregion
+
+            #region Q5 Partial Classes and Partial Methods
+
+            // a] A Partial Class is a class that can be split into multiple files.
+            //    All parts are combined by the compiler into one class.
+            // b] To organize the code, improve readability and maintainability,
+            //    and allow multiple developers to work on different parts of the same class.
+            // c] A Partial Method is a method that is declared in one part of a partial class
+            //    and can be implemented in another part of the same class
+            // d] If a traditional optional partial method has no implementation,
+            //    the compiler removes its declaration and all calls to it. No error occur.
+
+            #endregion
+
+
+
+            #endregion
         }
     }
 }
