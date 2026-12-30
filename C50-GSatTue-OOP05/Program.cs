@@ -146,14 +146,31 @@ namespace C50_GSatTue_OOP05
 
             #region 6 Static Method
 
-            Shipment expressShipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
-                new DeliveryAddress("Cairo", "Eltahreer", 30));
-            Shipment internationalShipment = new InternationalShipment("TR-21", "Laptop", 20, 10, 5,"Italy",
-                new DeliveryAddress("Cairo", "Eltahreer", 30));
-            Shipment standardShipment = new StandardShipment("TR-22", "Laptop", 20, 10,
+            //Shipment expressShipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
+            //    new DeliveryAddress("Cairo", "Eltahreer", 30));
+            //Shipment internationalShipment = new InternationalShipment("TR-21", "Laptop", 20, 10, 5,"Italy",
+            //    new DeliveryAddress("Cairo", "Eltahreer", 30));
+            //Shipment standardShipment = new StandardShipment("TR-22", "Laptop", 20, 10,
+            //    new DeliveryAddress("Cairo", "Eltahreer", 30));
+
+            //Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
+
+            #endregion
+
+            #region 8 Extension Methods
+
+            Shipment shipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
                 new DeliveryAddress("Cairo", "Eltahreer", 30));
 
-            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
+            shipment.TrackingStatus = "In Transit";
+
+            Console.WriteLine(shipment.GetSummary());
+            Console.WriteLine(shipment.IsDelivered());
+
+            shipment.TrackingStatus = "Delivered";
+
+            Console.WriteLine(shipment.GetSummary());
+            Console.WriteLine(shipment.IsDelivered());
 
             #endregion
 
