@@ -127,20 +127,33 @@ namespace C50_GSatTue_OOP05
 
             #region 3 Deep Copy
 
-            Shipment expressShipment01 = new ExpressShipment("TR-21", "Laptop", 20, 10, 5,
+            //Shipment expressShipment01 = new ExpressShipment("TR-21", "Laptop", 20, 10, 5,
+            //    new DeliveryAddress("Cairo", "Eltahreer", 30));
+
+            //Shipment expressShipment02 = expressShipment01.DeepCopy();
+
+            //expressShipment01.PrintShipment();
+            //expressShipment02.PrintShipment();
+
+            //expressShipment02.Destination.City = "Giza";
+
+            //expressShipment01.PrintShipment();
+            //expressShipment02.PrintShipment();
+
+            //Console.WriteLine(ReferenceEquals(expressShipment01.Destination,expressShipment02.Destination));
+
+            #endregion
+
+            #region 6 Static Method
+
+            Shipment expressShipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
+                new DeliveryAddress("Cairo", "Eltahreer", 30));
+            Shipment internationalShipment = new InternationalShipment("TR-21", "Laptop", 20, 10, 5,"Italy",
+                new DeliveryAddress("Cairo", "Eltahreer", 30));
+            Shipment standardShipment = new StandardShipment("TR-22", "Laptop", 20, 10,
                 new DeliveryAddress("Cairo", "Eltahreer", 30));
 
-            Shipment expressShipment02 = expressShipment01.DeepCopy();
-
-            expressShipment01.PrintShipment();
-            expressShipment02.PrintShipment();
-
-            expressShipment02.Destination.City = "Giza";
-
-            expressShipment01.PrintShipment();
-            expressShipment02.PrintShipment();
-
-            Console.WriteLine(ReferenceEquals(expressShipment01.Destination,expressShipment02.Destination));
+            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}");
 
             #endregion
 

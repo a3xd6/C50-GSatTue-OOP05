@@ -14,6 +14,7 @@ namespace C50_GSatTue_OOP05.Classes
         private string description = "Unknown";
         private decimal weight;
         private decimal deliveryFee;
+        public static int TotalShipmentsCreated;
 
         #endregion
 
@@ -71,6 +72,11 @@ namespace C50_GSatTue_OOP05.Classes
 
         #region Constructor
 
+        static Shipment()
+        {
+            Console.WriteLine("Shipment System Initialized");
+            TotalShipmentsCreated = 0;
+        }
 
         public Shipment(string trackingCode)
         {
@@ -79,6 +85,7 @@ namespace C50_GSatTue_OOP05.Classes
             Weight = 1;
             DeliveryFee = 50m;
             Destination = new DeliveryAddress("Default", "Default Street", 0);
+            TotalShipmentsCreated++;
         }
 
         public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
@@ -88,6 +95,7 @@ namespace C50_GSatTue_OOP05.Classes
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+            TotalShipmentsCreated++;
         }
 
         #endregion
@@ -143,6 +151,11 @@ namespace C50_GSatTue_OOP05.Classes
             Shipment copy = (Shipment) MemberwiseClone();
             copy.Destination = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
             return copy;
+        }
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
         }
 
         #endregion
