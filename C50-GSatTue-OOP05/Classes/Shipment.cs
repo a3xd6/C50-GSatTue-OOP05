@@ -127,6 +127,13 @@ namespace C50_GSatTue_OOP05.Classes
         }
 
 
+        public Shipment CopyShipment()
+        {
+            return (Shipment) MemberwiseClone();
+        }
+
+
+
         #endregion
 
 

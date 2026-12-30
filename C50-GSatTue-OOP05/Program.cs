@@ -1,4 +1,7 @@
-﻿namespace C50_GSatTue_OOP05
+﻿using C50_GSatTue_OOP05.Classes;
+using C50_GSatTue_OOP05.Structs;
+
+namespace C50_GSatTue_OOP05
 {
     internal class Program
     {
@@ -77,6 +80,33 @@
 
             #endregion
 
+
+
+            #endregion
+
+
+            #region MyRegion
+
+            #region 1 Object Copying
+
+            Shipment expressShipment01 = new ExpressShipment("TR-21", "Laptop", 20, 10, 5,
+                new DeliveryAddress("Cairo", "Eltahreer", 30));
+
+            Shipment expressShipment02 = expressShipment01;
+            // expressShipment02 does not create a new object.
+            // It only copies the reference of expressShipment01.
+
+            Shipment expressShipment03 = expressShipment01.CopyShipment();
+            // CopyShipment() creates a new object with the same shipment data.
+
+            Console.WriteLine(expressShipment01.GetHashCode());
+            Console.WriteLine(expressShipment02.GetHashCode());
+            // expressShipment01 & expressShipment02 point to the same object in memory.
+            Console.WriteLine(expressShipment03.GetHashCode());
+            // expressShipment01 and expressShipment03 refer to two different objects in memory.
+
+
+            #endregion
 
 
             #endregion
