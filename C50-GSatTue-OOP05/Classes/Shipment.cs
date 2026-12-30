@@ -133,6 +133,12 @@ namespace C50_GSatTue_OOP05.Classes
         }
 
 
+        public Shipment ShallowCopy()
+        {
+            return (Shipment) MemberwiseClone();
+        }
+
+      
 
         #endregion
 

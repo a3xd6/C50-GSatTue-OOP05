@@ -4,7 +4,7 @@ using System.Text;
 
 namespace C50_GSatTue_OOP05.Structs
 {
-    internal struct DeliveryAddress
+    internal class DeliveryAddress
     {
         public string City;
         public string Street;
