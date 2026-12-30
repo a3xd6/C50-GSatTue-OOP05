@@ -138,7 +138,12 @@ namespace C50_GSatTue_OOP05.Classes
             return (Shipment) MemberwiseClone();
         }
 
-      
+        public Shipment DeepCopy()
+        {
+            Shipment copy = (Shipment) MemberwiseClone();
+            copy.Destination = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
+            return copy;
+        }
 
         #endregion
 

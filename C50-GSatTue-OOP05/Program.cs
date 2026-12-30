@@ -110,18 +110,37 @@ namespace C50_GSatTue_OOP05
 
             #region 2 Shallow Copy
 
+            //Shipment expressShipment01 = new ExpressShipment("TR-21", "Laptop", 20, 10, 5,
+            //    new DeliveryAddress("Cairo", "Eltahreer", 30));
+
+            //Shipment expressShipment02 = expressShipment01.ShallowCopy();
+
+            //// أنا غيرت الاستراكت لكلاس بتاع الديلفري ادرس
+            //expressShipment02.Destination.City = "Giza";
+
+            //expressShipment01.PrintShipment();
+            //expressShipment02.PrintShipment();
+
+
+
+            #endregion
+
+            #region 3 Deep Copy
+
             Shipment expressShipment01 = new ExpressShipment("TR-21", "Laptop", 20, 10, 5,
                 new DeliveryAddress("Cairo", "Eltahreer", 30));
 
-            Shipment expressShipment02 = expressShipment01.ShallowCopy();
+            Shipment expressShipment02 = expressShipment01.DeepCopy();
 
-            // أنا غيرت الاستراكت لكلاس بتاع الديلفري ادرس
+            expressShipment01.PrintShipment();
+            expressShipment02.PrintShipment();
+
             expressShipment02.Destination.City = "Giza";
 
             expressShipment01.PrintShipment();
             expressShipment02.PrintShipment();
-            
 
+            Console.WriteLine(ReferenceEquals(expressShipment01.Destination,expressShipment02.Destination));
 
             #endregion
 
