@@ -75,7 +75,7 @@ namespace C50_GSatTue_OOP05.Classes
 
         static Shipment()
         {
-            Console.WriteLine("Shipment System Initialized");
+            Console.WriteLine("\n\nShipment System Initialized\n\n");
             TotalShipmentsCreated = 0;
         }
 

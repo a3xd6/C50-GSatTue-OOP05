@@ -85,7 +85,7 @@ namespace C50_GSatTue_OOP05
             #endregion
 
 
-            #region MyRegion
+            #region Part 02 — Practical
 
             #region 1 Object Copying
 
@@ -148,7 +148,7 @@ namespace C50_GSatTue_OOP05
 
             //Shipment expressShipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
             //    new DeliveryAddress("Cairo", "Eltahreer", 30));
-            //Shipment internationalShipment = new InternationalShipment("TR-21", "Laptop", 20, 10, 5,"Italy",
+            //Shipment internationalShipment = new InternationalShipment("TR-21", "Laptop", 20, 10, 5, "Italy",
             //    new DeliveryAddress("Cairo", "Eltahreer", 30));
             //Shipment standardShipment = new StandardShipment("TR-22", "Laptop", 20, 10,
             //    new DeliveryAddress("Cairo", "Eltahreer", 30));
@@ -176,13 +176,172 @@ namespace C50_GSatTue_OOP05
 
             #region 9 Partial Shipment Class & 10 Partial Method
 
-            Shipment shipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
-                new DeliveryAddress("Cairo", "Eltahreer", 30));
+            //Shipment shipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
+            //    new DeliveryAddress("Cairo", "Eltahreer", 30));
 
 
-            shipment.UpdateTrackingStatus("Out For Delivery");
+            //shipment.UpdateTrackingStatus("Out For Delivery");
 
-            shipment.UpdateTrackingStatus("Delivered");
+            //shipment.UpdateTrackingStatus("Delivered");
+
+            #endregion
+
+            #region 11 Main() Checklist
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Smart Delivery Management System");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment standardShipment = new StandardShipment(
+                trackingCode: "SH001",
+                description: "Laptop",
+                weight: 3,
+                deliveryFee: 10,
+                destination: new DeliveryAddress("Cairo", "Tahrir", 10)
+            );
+
+            Shipment expressShipment = new ExpressShipment(
+                trackingCode: "SH002",
+                description: "Phone",
+                weight: 2,
+                deliveryFee: 15,
+                extraFee: 5,
+                destination: new DeliveryAddress("Alexandria", "Main", 20)
+            );
+
+            Shipment internationalShipment = new InternationalShipment(
+                trackingCode: "SH003",
+                description: "Camera",
+                weight: 8,
+                deliveryFee: 20,
+                destinationCountry: "USA",
+                customsFee: 10,
+                destination: new DeliveryAddress("Cairo", "Nasr City", 30)
+            );
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Creating Shipments....");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("Standard Shipment Created\nExpress Shipment Created\nInternational Shipment Created\n\n");
+
+
+            Console.WriteLine($"Total Shipments Created : {Shipment.TotalShipmentsCreated}\n\n");
+
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Object Copying");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment assignedShipment = standardShipment;
+
+            Console.WriteLine($"\n\nOriginal Shipment : {standardShipment.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment : {assignedShipment.TrackingCode}\n\n");
+            Console.WriteLine($"Same Object: {ReferenceEquals(standardShipment,assignedShipment)}\n\n");
+
+
+
+            // ==========================================
+            // Shallow Copy
+            // ==========================================
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Shallow Copy");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment shallowCopyShipment = expressShipment.ShallowCopy();
+
+            Console.WriteLine($"\n\nOriginal Shipment Address : {expressShipment.Destination.City}");
+
+            Console.WriteLine($"Copied Shipment Address : {shallowCopyShipment.Destination.City}\n\n");
+
+            Console.WriteLine("Changing copied shipment address...\n\n");
+
+            shallowCopyShipment.Destination.City = "Giza";
+
+            Console.WriteLine($"Original Shipment Address : {expressShipment.Destination.City}");
+
+            Console.WriteLine($"Copied Shipment Address : {shallowCopyShipment.Destination.City}\n\n");
+
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(expressShipment.Destination, shallowCopyShipment.Destination)}\n\n");
+
+
+
+            // ==========================================
+            // Deep Copy
+            // ==========================================
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Deep Copy");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment deepCopyShipment = internationalShipment.DeepCopy();
+
+            Console.WriteLine($"\n\nOriginal Shipment Address : {internationalShipment.Destination.City}");
+
+            Console.WriteLine($"Copied Shipment Address : {deepCopyShipment.Destination.City}\n\n");
+
+            Console.WriteLine("Changing copied shipment address...\n\n");
+
+            deepCopyShipment.Destination.City = "Giza";
+
+            Console.WriteLine($"Original Shipment Address : {internationalShipment.Destination.City}");
+
+            Console.WriteLine($"Copied Shipment Address : {deepCopyShipment.Destination.City}\n\n");
+
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(internationalShipment.Destination, deepCopyShipment.Destination)}\n\n");
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Extension Methods");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Console.WriteLine();
+
+            standardShipment.TrackingStatus = "In Transit";
+            expressShipment.TrackingStatus = "Out For Delivery";
+            internationalShipment.TrackingStatus = "Delivered";
+
+            Console.WriteLine(standardShipment.GetSummary());
+            Console.WriteLine(expressShipment.GetSummary());
+            Console.WriteLine(internationalShipment.GetSummary());
+
+            Console.WriteLine($"{standardShipment.TrackingCode} is Delivered : {standardShipment.IsDelivered()}");
+            Console.WriteLine($"{internationalShipment.TrackingCode} is Delivered : {internationalShipment.IsDelivered()}\n\n");
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Tracking Status");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Console.WriteLine();
+
+            standardShipment.UpdateTrackingStatus("Out For Delivery\n\n");
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Static Utilities");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSeparator();
+            DeliveryUtilities.PrintSystemTitle();
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine($"\n\nTotal Shipments Created : {Shipment.TotalShipmentsCreated}\n\n");
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Partial Method");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Console.WriteLine();
+
+
+            standardShipment.UpdateTrackingStatus("Delivered\n\n");
+
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Assignment Completed");
+            DeliveryUtilities.PrintSeparator();
 
             #endregion
 

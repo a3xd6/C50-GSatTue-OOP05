@@ -8,7 +8,7 @@ namespace C50_GSatTue_OOP05.Classes
     {
         public static void PrintSeparator()
         {
-            Console.WriteLine("================================");
+            Console.WriteLine("===================================");
         }
 
         public static void PrintSystemTitle()
