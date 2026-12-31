@@ -159,18 +159,30 @@ namespace C50_GSatTue_OOP05
 
             #region 8 Extension Methods
 
+            //Shipment shipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
+            //    new DeliveryAddress("Cairo", "Eltahreer", 30));
+
+            //shipment.TrackingStatus = "In Transit";
+
+            //Console.WriteLine(shipment.GetSummary());
+            //Console.WriteLine(shipment.IsDelivered());
+
+            //shipment.TrackingStatus = "Delivered";
+
+            //Console.WriteLine(shipment.GetSummary());
+            //Console.WriteLine(shipment.IsDelivered());
+
+            #endregion
+
+            #region 9 Partial Shipment Class & 10 Partial Method
+
             Shipment shipment = new ExpressShipment("TR-20", "Laptop", 20, 10, 5,
                 new DeliveryAddress("Cairo", "Eltahreer", 30));
 
-            shipment.TrackingStatus = "In Transit";
 
-            Console.WriteLine(shipment.GetSummary());
-            Console.WriteLine(shipment.IsDelivered());
+            shipment.UpdateTrackingStatus("Out For Delivery");
 
-            shipment.TrackingStatus = "Delivered";
-
-            Console.WriteLine(shipment.GetSummary());
-            Console.WriteLine(shipment.IsDelivered());
+            shipment.UpdateTrackingStatus("Delivered");
 
             #endregion
 

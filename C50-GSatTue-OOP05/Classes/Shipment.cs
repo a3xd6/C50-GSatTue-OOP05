@@ -6,7 +6,7 @@ using System.Text;
 
 namespace C50_GSatTue_OOP05.Classes
 {
-    internal abstract class Shipment 
+    internal abstract partial class Shipment 
     {
 
         #region Fields
@@ -68,9 +68,7 @@ namespace C50_GSatTue_OOP05.Classes
 
         public abstract decimal EstimatedCost { get; }
 
-        public string TrackingStatus { get; set; } = "Unkonwn";
-
-
+ 
         #endregion
 
         #region Constructor
@@ -161,9 +159,11 @@ namespace C50_GSatTue_OOP05.Classes
             return TotalShipmentsCreated;
         }
 
-        public string GetTrackingStatus()
+
+        partial void OnTrackingStatusChanged(string newStatus)
         {
-            throw new NotImplementedException();
+            this.TrackingStatus= newStatus;
+            Console.WriteLine($"Tracking status changed to: {newStatus}");
         }
 
         #endregion
